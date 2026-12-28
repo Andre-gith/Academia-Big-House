@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111318" />
+    <title>CRM | Big House Academia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/crm.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="big-house.html" aria-label="Big House Academia">
+          <span class="brand-mark">BH</span>
+          <span class="brand-copy"
+            ><strong>BIG HOUSE</strong><small>ACADEMIA</small></span
+          >
+        </a>
+        <div class="side-label">MENU PRINCIPAL</div>
+        <nav class="side-nav" aria-label="Navegação principal">
+          <button class="nav-link active" data-view="dashboard">
+            <span class="nav-icon">▦</span>Visão geral
+          </button>
+          <button class="nav-link" data-view="clients">
+            <span class="nav-icon">♙</span>Clientes
+            <span class="nav-count" id="clientNavCount">0</span>
+          </button>
+          <button class="nav-link" data-view="agenda">
+            <span class="nav-icon">▣</span>Agenda
+          </button>
+          <button class="nav-link" data-view="team">
+            <span class="nav-icon">♧</span>Equipe
+          </button>
+          <button class="nav-link" data-view="attendance">
+            <span class="nav-icon">◷</span>Frequência
+          </button>
+          <button class="nav-link" data-view="payments">
+            <span class="nav-icon">＄</span>Financeiro
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="side-note">
+            <span class="live-dot"></span>
+            <div>
+              <strong>Big House CRM</strong><small>Gestão da academia</small>
+            </div>
+          </div>
+          <a class="back-link" href="big-house.html"
+            ><span>↗</span> Voltar ao site</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">
+            ☰
+          </button>
+          <div class="breadcrumb">
+            <span>Big House</span><b>/</b
+            ><strong id="crumbCurrent">Visão geral</strong>
+          </div>
+          <div class="top-actions">
+            <label class="search-box"
+              ><span>⌕</span
+              ><input
+                id="globalSearch"
+                type="search"
+                placeholder="Buscar cliente ou funcionário..."
+                aria-label="Buscar"
+              /><kbd>⌘ K</kbd></label
+            >
+            <span class="today-chip" id="todayChip"></span>
+            <div class="profile">
+              <span class="avatar admin-avatar">BH</span
+              ><span class="profile-copy"
+                ><strong>Administrador</strong><small>Big House</small></span
+              ><span class="chevron">⌄</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="view active" id="view-dashboard">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">PAINEL DE CONTROLE</p>
+                <h1>Visão geral</h1>
+                <p class="subheading">
+                  Acompanhe o movimento da Big House em um só lugar.
+                </p>
+              </div>
+              <button class="button button-primary" data-open="clientModal">
+                <span>＋</span> Novo cliente
+              </button>
+            </div>
+            <div class="metric-grid">
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>Faturamento hoje</span
+                  ><span class="metric-icon yellow">＄</span>
+                </div>
+                <strong class="metric-value" id="revenueToday">R$ 0,00</strong
+                ><small id="revenueTodayMeta">Nenhum recebimento hoje</small>
+                <div class="metric-foot">
+                  <span class="metric-line yellow-line"></span><span>HOJE</span>
+                </div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>Faturamento da semana</span
+                  ><span class="metric-icon blue">↗</span>
+                </div>
+                <strong class="metric-value" id="revenueWeek">R$ 0,00</strong
+                ><small id="revenueWeekMeta">Segunda a domingo</small>
+                <div class="metric-foot">
+                  <span class="metric-line blue-line"></span
+                  ><span>ESTA SEMANA</span>
+                </div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>Faturamento do mês</span
+                  ><span class="metric-icon green">▤</span>
+                </div>
+                <strong class="metric-value" id="revenueMonth">R$ 0,00</strong
+                ><small id="revenueMonthMeta">0 pagamentos registrados</small>
+                <div class="metric-foot">
+                  <span class="metric-line green-line"></span
+                  ><span>ESTE MÊS</span>
+                </div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top">
+                  <span>Clientes ativos</span
+                  ><span class="metric-icon purple">♙</span>
+                </div>
+                <strong class="metric-value" id="activeClients">0</strong
+                ><small id="clientHealth">Cadastre seu primeiro cliente</small>
+                <div class="metric-foot">
+                  <span class="metric-line purple-line"></span
+                  ><span>BASE ATIVA</span>
+                </div>
+              </article>
+            </div>
+            <div class="dashboard-grid">
+              <article class="panel revenue-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">DESEMPENHO</p>
+                    <h2>Receita da academia</h2>
+                  </div>
+                  <select id="revenuePeriod" class="select-control">
+                    <option value="7">Últimos 7 dias</option>
+                    <option value="30">Últimos 30 dias</option>
+                  </select>
+                </div>
+                <div class="chart-summary">
+                  <strong id="chartTotal">R$ 0,00</strong
+                  ><span>recebido no período</span>
+                </div>
+                <div
+                  class="bar-chart"
+                  id="revenueChart"
+                  aria-label="Gráfico de faturamento"
+                ></div>
+              </article>
+              <article class="panel status-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">ACOMPANHAMENTO</p>
+                    <h2>Situação dos planos</h2>
+                  </div>
+                  <button class="text-button" data-view="clients">
+                    Ver clientes <span>→</span>
+                  </button>
+                </div>
+                <div class="status-total">
+                  <div class="donut" id="statusDonut">
+                    <div>
+                      <strong id="statusTotal">0</strong><small>clientes</small>
+                    </div>
+                  </div>
+                  <div class="status-legend">
+                    <div>
+                      <i class="legend-dot paid-dot"></i><span>Em dia</span
+                      ><strong id="paidCount">0</strong>
+                    </div>
+                    <div>
+                      <i class="legend-dot due-dot"></i><span>Vencendo</span
+                      ><strong id="dueCount">0</strong>
+                    </div>
+                    <div>
+                      <i class="legend-dot overdue-dot"></i
+                      ><span>Pendentes</span
+                      ><strong id="overdueCount">0</strong>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="dashboard-grid lower-grid">
+              <article class="panel table-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">RELACIONAMENTO</p>
+                    <h2>Clientes recentes</h2>
+                  </div>
+                  <button class="text-button" data-view="clients">
+                    Ver todos <span>→</span>
+                  </button>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>CLIENTE</th>
+                        <th>PLANO</th>
+                        <th>VENCIMENTO</th>
+                        <th>SITUAÇÃO</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="recentClients"></tbody>
+                  </table>
+                  <div class="empty-state compact-empty" id="recentEmpty">
+                    <span class="empty-icon">♙</span
+                    ><strong>Os clientes aparecem aqui</strong>
+                    <p>
+                      Cadastre um cliente para começar a acompanhar a academia.
+                    </p>
+                  </div>
+                </div>
+              </article>
+              <article class="panel agenda-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">OPERAÇÃO</p>
+                    <h2>Agenda de hoje</h2>
+                  </div>
+                  <button class="text-button" data-view="agenda">
+                    Abrir agenda <span>→</span>
+                  </button>
+                </div>
+                <div id="todayAgenda" class="today-agenda"></div>
+                <div class="empty-state compact-empty" id="agendaEmpty">
+                  <span class="empty-icon">▣</span
+                  ><strong>Nada agendado para hoje</strong>
+                  <p>Adicione um compromisso ou atendimento.</p>
+                  <button
+                    class="button button-subtle"
+                    data-open="appointmentModal"
+                  >
+                    ＋ Adicionar à agenda
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="view-clients">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">RELACIONAMENTO</p>
+                <h1>Clientes</h1>
+                <p class="subheading">
+                  Cadastre seus alunos e acompanhe os planos e pagamentos.
+                </p>
+              </div>
+              <button class="button button-primary" data-open="clientModal">
+                <span>＋</span> Novo cliente
+              </button>
+            </div>
+            <div class="toolbar">
+              <label class="list-search"
+                ><span>⌕</span
+                ><input
+                  id="clientSearch"
+                  placeholder="Buscar por nome, telefone ou plano"
+              /></label>
+              <div class="toolbar-right">
+                <select id="clientFilter" class="select-control">
+                  <option value="all">Todos os pagamentos</option>
+                  <option value="paid">Em dia</option>
+                  <option value="due">Vencendo</option>
+                  <option value="overdue">Pendente</option></select
+                ><span class="result-count" id="clientResultCount"
+                  >0 clientes</span
+                >
+              </div>
+            </div>
+            <article class="panel table-panel full-table">
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>CLIENTE</th>
+                      <th>CONTATO</th>
+                      <th>PLANO</th>
+                      <th>VALOR</th>
+                      <th>VENCIMENTO</th>
+                      <th>SITUAÇÃO</th>
+                      <th>AÇÕES</th>
+                    </tr>
+                  </thead>
+                  <tbody id="clientsTable"></tbody>
+                </table>
+                <div class="empty-state" id="clientsEmpty">
+                  <span class="empty-icon">♙</span
+                  ><strong>Nenhum cliente cadastrado</strong>
+                  <p>
+                    Cadastre o primeiro aluno para acompanhar plano, vencimento
+                    e pagamentos.
+                  </p>
+                  <button class="button button-primary" data-open="clientModal">
+                    ＋ Cadastrar cliente
+                  </button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="view" id="view-agenda">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">ROTINA DA ACADEMIA</p>
+                <h1>Agenda</h1>
+                <p class="subheading">
+                  Organize os atendimentos, avaliações e compromissos da equipe.
+                </p>
+              </div>
+              <button
+                class="button button-primary"
+                data-open="appointmentModal"
+              >
+                <span>＋</span> Novo compromisso
+              </button>
+            </div>
+            <div class="agenda-toolbar">
+              <div class="date-switch">
+                <button id="agendaPrev" aria-label="Dia anterior">←</button
+                ><strong id="agendaDateLabel"></strong
+                ><button id="agendaNext" aria-label="Próximo dia">→</button
+                ><button class="today-button" id="agendaToday">Hoje</button>
+              </div>
+              <div class="agenda-legend">
+                <span><i class="legend-dot yellow-dot"></i>Cliente</span
+                ><span><i class="legend-dot purple-dot"></i>Equipe</span>
+              </div>
+            </div>
+            <article class="panel calendar-panel">
+              <div class="calendar-head">
+                <span>HORÁRIO</span><span>COMPROMISSOS</span>
+              </div>
+              <div id="agendaTimeline" class="agenda-timeline"></div>
+              <div id="agendaViewEmpty" class="empty-state">
+                <span class="empty-icon">▣</span><strong>Dia livre</strong>
+                <p>Não há compromissos nesta data.</p>
+                <button
+                  class="button button-primary"
+                  data-open="appointmentModal"
+                >
+                  ＋ Adicionar compromisso
+                </button>
+              </div>
+            </article>
+          </section>
+
+          <section class="view" id="view-team">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">GESTÃO DE PESSOAS</p>
+                <h1>Equipe</h1>
+                <p class="subheading">
+                  Gerencie funcionários e prestadores de serviço da academia.
+                </p>
+              </div>
+              <button class="button button-primary" data-open="staffModal">
+                <span>＋</span> Adicionar pessoa
+              </button>
+            </div>
+            <div class="team-summary">
+              <article class="metric-card mini-metric">
+                <span>Pessoas cadastradas</span
+                ><strong id="staffTotal">0</strong
+                ><small>Funcionários e prestadores</small>
+              </article>
+              <article class="metric-card mini-metric">
+                <span>Funcionários</span><strong id="employeeTotal">0</strong
+                ><small>Equipe da Big House</small>
+              </article>
+              <article class="metric-card mini-metric">
+                <span>Prestadores</span><strong id="providerTotal">0</strong
+                ><small>Serviços parceiros</small>
+              </article>
+            </div>
+            <div id="staffGrid" class="staff-grid"></div>
+            <div id="staffEmpty" class="empty-state panel">
+              <span class="empty-icon">♧</span
+              ><strong>Nenhuma pessoa cadastrada</strong>
+              <p>
+                Adicione funcionários e prestadores para organizar a equipe.
+              </p>
+              <button class="button button-primary" data-open="staffModal">
+                ＋ Adicionar pessoa
+              </button>
+            </div>
+          </section>
+
+          <section class="view" id="view-attendance">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">PRESENÇA E ROTINA</p>
+                <h1>Frequência</h1>
+                <p class="subheading">
+                  Registre presenças e faltas dos alunos, com observações para a
+                  equipe.
+                </p>
+              </div>
+              <button class="button button-primary" data-open="attendanceModal">
+                <span>＋</span> Registrar ocorrência
+              </button>
+            </div>
+            <div class="attendance-summary">
+              <article class="metric-card mini-metric">
+                <span>Registros hoje</span
+                ><strong id="attendanceToday">0</strong
+                ><small>Presenças e faltas</small>
+              </article>
+              <article class="metric-card mini-metric">
+                <span>Faltas este mês</span><strong id="absenceMonth">0</strong
+                ><small>Alunos ausentes</small>
+              </article>
+              <article class="metric-card mini-metric">
+                <span>Presenças este mês</span
+                ><strong id="presenceMonth">0</strong
+                ><small>Alunos presentes</small>
+              </article>
+            </div>
+            <div class="toolbar">
+              <label class="list-search"
+                ><span>⌕</span
+                ><input
+                  id="attendanceSearch"
+                  placeholder="Buscar aluno ou observação" /></label
+              ><select id="attendanceFilter" class="select-control">
+                <option value="all">Todos os registros</option>
+                <option value="absence">Faltas</option>
+                <option value="present">Presenças</option>
+              </select>
+            </div>
+            <article class="panel table-panel full-table">
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ALUNO</th>
+                      <th>DATA</th>
+                      <th>REGISTRO</th>
+                      <th>OBSERVAÇÃO</th>
+                      <th>LANÇADO EM</th>
+                      <th>AÇÃO</th>
+                    </tr>
+                  </thead>
+                  <tbody id="attendanceTable"></tbody>
+                </table>
+                <div class="empty-state" id="attendanceEmpty">
+                  <span class="empty-icon">◷</span
+                  ><strong>Nenhum registro encontrado</strong>
+                  <p>
+                    Registre presenças e faltas para acompanhar a frequência.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="view" id="view-payments">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">CONTROLE FINANCEIRO</p>
+                <h1>Financeiro</h1>
+                <p class="subheading">
+                  Acompanhe recebimentos e pendências dos planos.
+                </p>
+              </div>
+              <button class="button button-primary" data-open="paymentModal">
+                <span>＋</span> Registrar pagamento
+              </button>
+            </div>
+            <div class="finance-summary">
+              <article class="metric-card mini-metric">
+                <span>Recebido hoje</span
+                ><strong id="financeToday">R$ 0,00</strong
+                ><small>Pagamentos confirmados</small>
+              </article>
+              <article class="metric-card mini-metric">
+                <span>Recebido na semana</span
+                ><strong id="financeWeek">R$ 0,00</strong
+                ><small>Segunda a domingo</small>
+              </article>
+              <article class="metric-card mini-metric">
+                <span>Recebido no mês</span
+                ><strong id="financeMonth">R$ 0,00</strong
+                ><small id="financeMonthCount">0 pagamentos</small>
+              </article>
+              <article class="metric-card mini-metric alert-metric">
+                <span>Em aberto</span><strong id="openBalance">R$ 0,00</strong
+                ><small id="openBalanceMeta">0 planos pendentes</small>
+              </article>
+            </div>
+            <div class="finance-columns">
+              <article class="panel table-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">RECEBIMENTOS</p>
+                    <h2>Pagamentos registrados</h2>
+                  </div>
+                  <select id="paymentPeriod" class="select-control">
+                    <option value="all">Todo período</option>
+                    <option value="month">Este mês</option>
+                    <option value="week">Esta semana</option>
+                  </select>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>CLIENTE</th>
+                        <th>DATA</th>
+                        <th>FORMA</th>
+                        <th>VALOR</th>
+                      </tr>
+                    </thead>
+                    <tbody id="paymentsTable"></tbody>
+                  </table>
+                  <div class="empty-state" id="paymentsEmpty">
+                    <span class="empty-icon">＄</span
+                    ><strong>Nenhum recebimento</strong>
+                    <p>Os pagamentos registrados aparecerão aqui.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="panel pending-panel">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">ACOMPANHAMENTO</p>
+                    <h2>Pendências</h2>
+                  </div>
+                  <span class="pending-badge" id="pendingBadge">0</span>
+                </div>
+                <div id="pendingList" class="pending-list"></div>
+                <div id="pendingEmpty" class="empty-state compact-empty">
+                  <span class="empty-icon">✓</span><strong>Tudo em dia</strong>
+                  <p>Não há planos vencidos no momento.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+          <footer class="app-footer">
+            <span>BIG HOUSE ACADEMIA</span
+            ><span>Gestão da academia · <span id="footerYear"></span></span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="modal" id="clientModal">
+      <form method="dialog" class="modal-card" id="clientForm">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">CADASTRO</p>
+            <h2>Novo cliente</h2>
+          </div>
+          <button class="close-button" value="cancel" aria-label="Fechar">
+            ×
+          </button>
+        </div>
+        <div class="form-grid">
+          <label class="field full-field"
+            >Nome completo<input
+              name="name"
+              required
+              maxlength="90"
+              placeholder="Ex.: Ana Silva" /></label
+          ><label class="field"
+            >Telefone<input
+              name="phone"
+              type="tel"
+              maxlength="25"
+              placeholder="(11) 99999-9999" /></label
+          ><label class="field"
+            >E-mail<input
+              name="email"
+              type="email"
+              maxlength="120"
+              placeholder="nome@email.com" /></label
+          ><label class="field"
+            >Plano<select name="plan">
+              <option>Mensal</option>
+              <option>Trimestral</option>
+              <option>Semestral</option>
+              <option>Anual</option>
+              <option>Personalizado</option>
+            </select></label
+          ><label class="field"
+            >Valor do plano (R$)<input
+              name="amount"
+              type="number"
+              required
+              min="0"
+              step="0.01"
+              placeholder="129,00" /></label
+          ><label class="field"
+            >Próximo vencimento<input
+              name="dueDate"
+              type="date"
+              required /></label
+          ><label class="field"
+            >Observações<input
+              name="notes"
+              maxlength="200"
+              placeholder="Informações úteis para a equipe"
+          /></label>
+        </div>
+        <div class="modal-actions">
+          <button class="button button-subtle" value="cancel">Cancelar</button
+          ><button class="button button-primary" type="submit">
+            Salvar cliente
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="modal" id="staffModal">
+      <form method="dialog" class="modal-card" id="staffForm">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">EQUIPE</p>
+            <h2>Adicionar pessoa</h2>
+          </div>
+          <button class="close-button" value="cancel" aria-label="Fechar">
+            ×
+          </button>
+        </div>
+        <div class="form-grid">
+          <label class="field full-field"
+            >Nome completo<input
+              name="name"
+              required
+              maxlength="90"
+              placeholder="Nome da pessoa" /></label
+          ><label class="field"
+            >Tipo<select name="role">
+              <option>Funcionário</option>
+              <option>Prestador de serviço</option>
+            </select></label
+          ><label class="field"
+            >Função ou serviço<input
+              name="job"
+              required
+              maxlength="80"
+              placeholder="Ex.: Personal trainer" /></label
+          ><label class="field"
+            >Telefone<input
+              name="phone"
+              type="tel"
+              maxlength="25"
+              placeholder="(11) 99999-9999" /></label
+          ><label class="field"
+            >E-mail<input
+              name="email"
+              type="email"
+              maxlength="120"
+              placeholder="nome@email.com" /></label
+          ><label class="field full-field"
+            >Observações<input
+              name="notes"
+              maxlength="200"
+              placeholder="Horários, especialidades ou detalhes"
+          /></label>
+        </div>
+        <div class="modal-actions">
+          <button class="button button-subtle" value="cancel">Cancelar</button
+          ><button class="button button-primary" type="submit">
+            Salvar cadastro
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="modal" id="appointmentModal">
+      <form method="dialog" class="modal-card" id="appointmentForm">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">ORGANIZAÇÃO</p>
+            <h2>Novo compromisso</h2>
+          </div>
+          <button class="close-button" value="cancel" aria-label="Fechar">
+            ×
+          </button>
+        </div>
+        <div class="form-grid">
+          <label class="field full-field"
+            >Título<input
+              name="title"
+              required
+              maxlength="100"
+              placeholder="Ex.: Avaliação física" /></label
+          ><label class="field"
+            >Data<input name="date" type="date" required /></label
+          ><label class="field"
+            >Horário<input name="time" type="time" required /></label
+          ><label class="field"
+            >Tipo<select name="kind">
+              <option value="client">Cliente</option>
+              <option value="team">Equipe</option>
+            </select></label
+          ><label class="field"
+            >Pessoa<input
+              name="person"
+              maxlength="90"
+              placeholder="Nome do cliente ou funcionário" /></label
+          ><label class="field full-field"
+            >Observações<input
+              name="notes"
+              maxlength="200"
+              placeholder="Detalhes do compromisso"
+          /></label>
+        </div>
+        <div class="modal-actions">
+          <button class="button button-subtle" value="cancel">Cancelar</button
+          ><button class="button button-primary" type="submit">
+            Salvar compromisso
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="modal" id="attendanceModal">
+      <form method="dialog" class="modal-card" id="attendanceForm">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">FREQUÊNCIA</p>
+            <h2>Registrar ocorrência</h2>
+          </div>
+          <button class="close-button" value="cancel" aria-label="Fechar">
+            ×
+          </button>
+        </div>
+        <div class="form-grid">
+          <label class="field full-field"
+            >Cliente<select
+              name="clientId"
+              required
+              id="attendanceClient"
+            ></select></label
+          ><label class="field"
+            >Data<input name="date" type="date" required /></label
+          ><label class="field"
+            >Registro<select name="type">
+              <option value="present">Presença</option>
+              <option value="absence">Falta</option>
+            </select></label
+          ><label class="field full-field"
+            >Observação<input
+              name="note"
+              maxlength="200"
+              placeholder="Ex.: avisou com antecedência"
+          /></label>
+        </div>
+        <div class="modal-actions">
+          <button class="button button-subtle" value="cancel">Cancelar</button
+          ><button class="button button-primary" type="submit">
+            Salvar registro
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="modal" id="paymentModal">
+      <form method="dialog" class="modal-card" id="paymentForm">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">FINANCEIRO</p>
+            <h2>Registrar pagamento</h2>
+          </div>
+          <button class="close-button" value="cancel" aria-label="Fechar">
+            ×
+          </button>
+        </div>
+        <div class="form-grid">
+          <label class="field full-field"
+            >Cliente<select
+              name="clientId"
+              required
+              id="paymentClient"
+            ></select></label
+          ><label class="field"
+            >Valor recebido (R$)<input
+              name="amount"
+              type="number"
+              required
+              min="0.01"
+              step="0.01" /></label
+          ><label class="field"
+            >Data do pagamento<input name="date" type="date" required /></label
+          ><label class="field"
+            >Forma de pagamento<select name="method">
+              <option>Pix</option>
+              <option>Cartão de crédito</option>
+              <option>Cartão de débito</option>
+              <option>Dinheiro</option>
+              <option>Transferência</option>
+              <option>Outro</option>
+            </select></label
+          ><label class="field"
+            >Referente a<select name="reference">
+              <option>Mensalidade</option>
+              <option>Plano</option>
+              <option>Avaliação</option>
+              <option>Outro</option>
+            </select></label
+          >
+        </div>
+        <div class="modal-actions">
+          <button class="button button-subtle" value="cancel">Cancelar</button
+          ><button class="button button-primary" type="submit">
+            Confirmar pagamento
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="confirm-dialog" id="confirmDialog">
+      <form method="dialog">
+        <p id="confirmMessage">Deseja excluir este registro?</p>
+        <div class="modal-actions">
+          <button class="button button-subtle" value="cancel">Cancelar</button
+          ><button class="button button-danger" value="confirm">Excluir</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/crm.js"></script>
+  </body>
+</html>
